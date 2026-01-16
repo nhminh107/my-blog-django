@@ -1,0 +1,111 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+    <!-- Main Content Area -->
+    <div class="lg:col-span-3 space-y-12">
+
+        <!-- Hero Widget -->
+        {% if hero_post %}
+        <section
+            class="group relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-md transition-all duration-300">
+            <div class="grid md:grid-cols-2 gap-0">
+                <div class="h-64 md:h-auto overflow-hidden">
+                    <img src="{{ hero_post.image_url|default:'https://source.unsplash.com/random/800x600/?tech' }}"
+                        alt="{{ hero_post.title }}"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                </div>
+                <div class="p-8 flex flex-col justify-center bg-white dark:bg-gray-800">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span
+                            class="px-2 py-1 text-xs font-semibold rounded-md bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-200">{{
+                            hero_post.category.name }}</span>
+                        <span class="text-xs text-gray-500">{{ hero_post.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <h2
+                        class="text-2xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">
+                        <a href="{% url 'post_detail' hero_post.pk %}">{{ hero_post.title }}</a>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 line-clamp-3 mb-4 text-sm">{{
+                        hero_post.content|truncatewords:30 }}</p>
+                    <a href="{% url 'post_detail' hero_post.pk %}"
+                        class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700">
+                        Read Article <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Post Grid -->
+        <section>
+            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-1 h-6 bg-blue-600 rounded-full"></span>
+                Latest Posts
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for post in recent_posts %}
+                <article
+                    class="group bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="{{ post.image_url|default:'https://source.unsplash.com/random/600x400/?coding' }}"
+                            alt="{{ post.title }}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">{{ post.category.name
+                                }}</span>
+                            <span class="text-xs text-gray-400">{{ post.created_at|date:"M d" }}</span>
+                        </div>
+                        <h4
+                            class="text-lg font-bold mb-2 text-gray-900 dark:text-white group-hover:text-blue-600 line-clamp-2">
+                            <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+                        </h4>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4 flex-1">
+                            {{ post.content|striptags }}
+                        </p>
+                    </div>
+                </article>
+                {% empty %}
+                <p class="text-gray-500">No posts available.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-1 space-y-8">
+        <!-- About Me Widget -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-4">About Me</h3>
+            <div class="flex items-center gap-4 mb-4">
+                <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xl">
+                    M
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white">Author Name</h4>
+                    <p class="text-xs text-gray-500">Student @ VNU-HCM</p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                Passionate about C++, Network Programming, and AI. Sharing my learning journey and insights on this
+                blog.
+            </p>
+            <div class="flex gap-2">
+                <span
+                    class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300">C++</span>
+                <span
+                    class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300">AI</span>
+                <span
+                    class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 text-xs text-gray-600 dark:text-gray-300">Net</span>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
